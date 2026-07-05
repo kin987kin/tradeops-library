@@ -44,7 +44,7 @@ export function DownloadGateModal({
         onClick={onClose}
         aria-label="Close"
       />
-      <div className="relative w-full max-w-md rounded-2xl border border-accent/20 bg-[#0f0f0f] p-6 shadow-[0_0_40px_rgba(34,211,238,0.12)]">
+      <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
         <button
           type="button"
           onClick={onClose}

@@ -23,7 +23,7 @@ export function CategorySection({category, resources, consentText}: CategorySect
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 grid gap-8 md:grid-cols-2 md:items-end">
           <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-accent/60">
+            <p className="mb-2 text-sm text-white/50">
               {category.title}
             </p>
             <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
@@ -61,7 +61,7 @@ export function CategorySection({category, resources, consentText}: CategorySect
         <div className="mt-8">
           <Link
             href={`/${category.slug}`}
-            className="font-mono text-xs uppercase tracking-widest text-accent/70 transition hover:text-accent"
+            className="text-sm text-accent transition hover:text-accent/80"
           >
             View all {category.title.toLowerCase()} →
           </Link>

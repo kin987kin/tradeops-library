@@ -22,9 +22,9 @@ export function CtaSection({settings}: CtaSectionProps) {
 
   return (
     <section className="px-6 py-20">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-accent/20 bg-white/[0.02] p-10 shadow-[0_0_60px_rgba(34,211,238,0.08)] md:p-16">
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-10 md:p-16">
         <div
-          className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-30 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-20 blur-3xl"
           style={{background: 'radial-gradient(circle, var(--accent-glow), transparent 70%)'}}
         />
         <h2 className="relative text-3xl font-semibold tracking-tight text-white md:text-4xl">
@@ -36,13 +36,13 @@ export function CtaSection({settings}: CtaSectionProps) {
         <div className="relative mt-8 flex flex-wrap gap-4">
           <Link
             href={cta.primaryHref}
-            className="rounded-full bg-accent px-6 py-3 font-mono text-xs uppercase tracking-widest text-black transition hover:bg-accent/90"
+            className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-black transition hover:bg-accent/90"
           >
             {cta.primaryLabel}
           </Link>
           <Link
             href={cta.secondaryHref}
-            className="rounded-full border border-accent/40 px-6 py-3 font-mono text-xs uppercase tracking-widest text-accent transition hover:border-accent hover:bg-accent/10"
+            className="rounded-full border border-white/30 px-6 py-3 text-sm text-white transition hover:border-white/50"
           >
             {cta.secondaryLabel}
           </Link>

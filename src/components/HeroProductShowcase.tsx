@@ -48,7 +48,7 @@ export function HeroProductShowcase({resources, categories}: HeroProductShowcase
       : fallbackCards(categories, resources)
 
   return (
-    <div className="relative mx-auto h-[420px] w-full max-w-md md:mx-0 md:h-[480px]">
+    <div className="relative mx-auto h-[420px] w-full max-w-lg md:h-[480px]">
       <div
         className="pointer-events-none absolute inset-0 rounded-3xl opacity-50 blur-3xl"
         style={{background: 'radial-gradient(circle at 60% 40%, var(--accent-glow), transparent 65%)'}}

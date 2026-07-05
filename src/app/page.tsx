@@ -1,5 +1,6 @@
 import {SiteHeader} from '@/components/SiteHeader'
 import {Hero} from '@/components/Hero'
+import {BrandStrip} from '@/components/BrandStrip'
 import {ProductShowcaseSection} from '@/components/ProductShowcaseSection'
 import {OriginStory} from '@/components/OriginStory'
 import {CategorySection} from '@/components/CategorySection'
@@ -25,6 +26,7 @@ export default async function HomePage() {
       <SiteHeader settings={settings} />
       <main className="flex-1">
         <Hero settings={settings} categories={categories} resources={resources} />
+        <BrandStrip />
         <OriginStory settings={settings} />
         <ProductShowcaseSection resources={resources} />
         {categories.map((category) => (

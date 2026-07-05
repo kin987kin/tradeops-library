@@ -43,53 +43,49 @@ export function OriginStory({settings}: OriginStoryProps) {
   return (
     <section className="relative overflow-hidden border-b border-white/10 px-6 py-24 md:py-32">
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-25"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-20"
         style={{
           background: 'radial-gradient(ellipse at center, var(--accent-glow), transparent 70%)',
         }}
       />
-      <div className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-[auto_1fr] md:items-center md:gap-16">
+      <div className="relative mx-auto max-w-4xl text-center">
         {origin?.image && (
-          <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.4)] md:mx-0 md:max-w-xs">
+          <div className="relative mx-auto mb-10 aspect-square w-full max-w-[200px] overflow-hidden rounded-2xl border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.4)]">
             <Image
-              src={urlFor(origin.image).width(480).height(480).url()}
+              src={urlFor(origin.image).width(400).height(400).url()}
               alt={founderName ? `${founderName} trading setup` : 'Founder'}
               fill
               className="object-cover"
             />
           </div>
         )}
-        <div className={origin?.image ? '' : 'md:col-span-2'}>
-          <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-accent/60">
-            Why I built this
-          </p>
-          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl">
-            {headline}
-          </h2>
-          {body.length > 0 && (
-            <div className="mt-8 space-y-6">
-              {body.map((paragraph) => (
-                <p
-                  key={paragraph.slice(0, 32)}
-                  className="text-lg leading-relaxed text-white/70 md:text-xl"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          )}
-          {founderName && (
-            <p className="mt-10 font-mono text-base text-white/50">— {founderName}</p>
-          )}
-          <Link
-            href={instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex rounded-full border border-accent/40 bg-accent/10 px-6 py-3 font-mono text-xs uppercase tracking-widest text-accent transition hover:border-accent hover:bg-accent/20"
-          >
-            DM me on Instagram →
-          </Link>
-        </div>
+        <p className="mb-6 text-sm text-white/50">Why I built this</p>
+        <h2 className="text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
+          {headline}
+        </h2>
+        {body.length > 0 && (
+          <div className="mx-auto mt-10 max-w-2xl space-y-6">
+            {body.map((paragraph) => (
+              <p
+                key={paragraph.slice(0, 32)}
+                className="text-lg leading-relaxed text-white/70 md:text-xl"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        )}
+        {founderName && (
+          <p className="mt-10 text-base text-white/50">— {founderName}</p>
+        )}
+        <Link
+          href={instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-medium text-black transition hover:bg-accent/90"
+        >
+          DM me on Instagram →
+        </Link>
       </div>
     </section>
   )

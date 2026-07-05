@@ -12,7 +12,7 @@ export function FeaturedProductCard({resource}: FeaturedProductCardProps) {
   const href = resource.externalUrl ?? '#'
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/10 via-white/[0.03] to-white/[0.02] p-8 shadow-[0_0_40px_rgba(34,211,238,0.1)] transition hover:border-accent/50 md:p-10">
+    <article className="group relative overflow-hidden rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/10 via-white/[0.03] to-white/[0.02] p-8 transition hover:border-accent/50 md:p-10">
       <div
         className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-20 blur-3xl"
         style={{background: 'radial-gradient(circle, var(--accent-glow), transparent 70%)'}}
@@ -46,7 +46,7 @@ export function FeaturedProductCard({resource}: FeaturedProductCardProps) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center justify-center rounded-full bg-accent px-8 py-3.5 font-mono text-xs uppercase tracking-widest text-black transition hover:bg-accent/90"
+          className="inline-flex shrink-0 items-center justify-center rounded-full bg-accent px-8 py-3.5 text-sm font-medium text-black transition hover:bg-accent/90"
         >
           Visit {resource.title} →
         </Link>

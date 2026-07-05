@@ -11,7 +11,7 @@ type ResourceCardProps = {
 
 export function ResourceCard({resource, consentText}: ResourceCardProps) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition hover:border-accent/30 hover:bg-white/[0.04] hover:shadow-[0_0_24px_rgba(34,211,238,0.08)]">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition hover:border-accent/30 hover:bg-white/[0.04]">
       <Link href={`/resource-library/${resource.slug}`} className="flex flex-1 flex-col p-6">
         {resource.image && (
           <div className="relative mb-4 aspect-video overflow-hidden rounded-xl bg-white/5">

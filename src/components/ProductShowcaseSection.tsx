@@ -72,7 +72,7 @@ export function ProductShowcaseSection({resources}: ProductShowcaseSectionProps)
             transition={{duration: 0.5, delay: 0.15}}
             whileHover={{y: -6, scale: 1.01}}
           >
-            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04] shadow-[0_24px_80px_rgba(34,211,238,0.08)] backdrop-blur-md">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.04] shadow-[0_24px_80px_rgba(0,0,0,0.4)] backdrop-blur-md">
               <div className="border-b border-white/10 px-5 py-3">
                 <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
                   Resource library
@@ -93,7 +93,7 @@ export function ProductShowcaseSection({resources}: ProductShowcaseSectionProps)
                     )}
                     <Link
                       href={`/resource-library/${highlight.slug}`}
-                      className="mt-5 inline-flex font-mono text-xs uppercase tracking-widest text-accent transition hover:text-accent/80"
+                      className="mt-5 inline-flex text-sm font-medium text-accent transition hover:text-accent/80"
                     >
                       View in library →
                     </Link>

@@ -65,7 +65,7 @@ export function NewsletterSubscribe({
   if (status === 'success' && !onSuccess) {
     return (
       <div className={`rounded-2xl border border-accent/30 bg-accent/5 p-6 ${className}`}>
-        <p className="font-mono text-sm text-accent">You&apos;re subscribed. Check your inbox to confirm.</p>
+        <p className="text-sm text-accent">You&apos;re subscribed. Check your inbox to confirm.</p>
       </div>
     )
   }
@@ -73,13 +73,13 @@ export function NewsletterSubscribe({
   return (
     <div className={className}>
       {!compact && title && (
-        <h3 className="font-mono text-xs uppercase tracking-[0.3em] text-accent/70">{title}</h3>
+        <h3 className="text-sm font-medium text-white">{title}</h3>
       )}
       {!compact && description && (
         <p className="mt-2 text-sm leading-relaxed text-white/50">{description}</p>
       )}
       {promise && !compact && (
-        <p className="mt-1 font-mono text-[10px] text-white/30">{promise}</p>
+        <p className="mt-1 text-xs text-white/40">{promise}</p>
       )}
 
       <form onSubmit={handleSubmit} className={compact ? 'flex flex-col gap-3' : 'mt-4 space-y-3'}>
@@ -92,14 +92,14 @@ export function NewsletterSubscribe({
             placeholder="you@example.com"
             required
             autoComplete="email"
-            className={`w-full rounded-full border border-white/15 bg-white/5 px-4 py-2.5 font-mono text-sm text-white placeholder:text-white/30 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30 ${
+            className={`w-full rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30 ${
               compact ? 'sm:flex-1' : ''
             }`}
           />
           <button
             type="submit"
             disabled={status === 'loading'}
-            className={`rounded-full bg-accent px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-black transition hover:bg-accent/90 disabled:opacity-60 ${
+            className={`rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-black transition hover:bg-accent/90 disabled:opacity-60 ${
               compact ? 'sm:shrink-0' : 'w-full sm:w-auto'
             }`}
           >
@@ -119,7 +119,7 @@ export function NewsletterSubscribe({
         </label>
 
         {status === 'error' && errorMessage && (
-          <p className="font-mono text-xs text-red-400">{errorMessage}</p>
+          <p className="text-xs text-red-400">{errorMessage}</p>
         )}
       </form>
     </div>

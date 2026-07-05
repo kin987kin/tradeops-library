@@ -25,9 +25,9 @@ export function Hero({settings, categories, resources}: HeroProps) {
   const showNewsletter = newsletter.showInHero !== false
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 px-6 py-16 md:py-24">
+    <section className="relative overflow-hidden border-b border-white/10 px-6 py-20 md:py-28">
       <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 opacity-40"
+        className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 opacity-30"
         style={{
           background: 'radial-gradient(ellipse at center, var(--accent-glow), transparent 70%)',
         }}
@@ -41,22 +41,24 @@ export function Hero({settings, categories, resources}: HeroProps) {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/90 to-[#0a0a0a]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black via-black/90 to-black" />
         </div>
       )}
-      <div className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-2 md:items-center">
-        <div>
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-accent/70">
-            Bots • research papers • utilities
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="mb-4 text-sm text-white/50">
+            Bots · research papers · utilities
           </p>
           <h1 className="text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
             {title}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/60">{subtitle}</p>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/60 md:text-xl">
+            {subtitle}
+          </p>
           {showNewsletter && (
             <div
               id="newsletter"
-              className="mt-10 max-w-lg rounded-2xl border border-accent/40 bg-accent/10 p-6 shadow-[0_0_40px_rgba(34,211,238,0.12)]"
+              className="mx-auto mt-10 max-w-lg rounded-2xl border border-white/15 bg-white/[0.03] p-6 text-left"
             >
               <NewsletterSubscribe
                 title={newsletter.title}
@@ -67,22 +69,24 @@ export function Hero({settings, categories, resources}: HeroProps) {
               />
             </div>
           )}
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={primary.href}
-              className="rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-white/50 transition hover:border-white/30 hover:text-white/70"
+              className="rounded-full border border-white/30 px-5 py-2.5 text-sm text-white transition hover:border-white/50"
             >
               {primary.label}
             </Link>
             <Link
               href={secondary.href}
-              className="rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-white/50 transition hover:border-white/30 hover:text-white/70"
+              className="rounded-full border border-white/30 px-5 py-2.5 text-sm text-white transition hover:border-white/50"
             >
               {secondary.label}
             </Link>
           </div>
         </div>
-        <HeroProductShowcase resources={resources} categories={categories} />
+        <div className="mt-16 flex justify-center md:mt-20">
+          <HeroProductShowcase resources={resources} categories={categories} />
+        </div>
       </div>
     </section>
   )

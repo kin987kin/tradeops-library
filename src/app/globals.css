@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --accent: #22d3ee;
-  --accent-dim: rgba(34, 211, 238, 0.12);
-  --accent-glow: rgba(34, 211, 238, 0.35);
+  --background: #000000;
+  --foreground: #ffffff;
+  --accent: #f03e2f;
+  --accent-dim: rgba(240, 62, 47, 0.12);
+  --accent-glow: rgba(240, 62, 47, 0.35);
+  --muted: rgba(255, 255, 255, 0.55);
 }
 
 @theme inline {
@@ -24,7 +25,7 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.25);
+  background: rgba(240, 62, 47, 0.25);
 }
 
 .glow-accent {
