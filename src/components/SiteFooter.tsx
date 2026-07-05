@@ -3,9 +3,11 @@ import {NewsletterSubscribe} from './NewsletterSubscribe'
 import type {SiteSettings} from '@/sanity/types'
 import {DEFAULT_NEWSLETTER} from '@/lib/newsletter-shared'
 
+const PROP_FIRM_RADAR_IG = 'https://www.instagram.com/propfirmradar.ai'
+
 const DEFAULT_SOCIAL_LINKS = [
-  {label: 'Instagram — TradeOps Library', href: '#'}, // TODO: swap for real Instagram URL
-  {label: 'Instagram — PropFirmRadar.ai', href: '#'}, // TODO: swap for real Instagram URL
+  {label: 'Instagram — TradeOps Library', href: '#'}, // TODO: swap when TradeOps Library IG is ready
+  {label: 'Instagram — PropFirmRadar.ai', href: PROP_FIRM_RADAR_IG},
 ]
 
 type SiteFooterProps = {
@@ -17,7 +19,7 @@ export function SiteFooter({settings}: SiteFooterProps) {
   const footerContactLine =
     settings?.footerContactLine ??
     'Questions or suggestions? DM me on Instagram — I reply myself.'
-  const instagramUrl = settings?.instagramUrl ?? '#'
+  const instagramUrl = settings?.instagramUrl ?? PROP_FIRM_RADAR_IG
   const socialLinks =
     settings?.socialLinks?.length ? settings.socialLinks : DEFAULT_SOCIAL_LINKS
   const disclaimer = settings?.disclaimerText

@@ -3,7 +3,7 @@ import Image from 'next/image'
 import type {Category, Resource, SiteSettings} from '@/sanity/types'
 import {urlFor} from '@/sanity/image'
 import {DEFAULT_NEWSLETTER} from '@/lib/newsletter-shared'
-import {LibraryIndexChart} from './LibraryIndexChart'
+import {HeroProductShowcase} from './HeroProductShowcase'
 import {NewsletterSubscribe} from './NewsletterSubscribe'
 
 type HeroProps = {
@@ -82,12 +82,7 @@ export function Hero({settings, categories, resources}: HeroProps) {
             </Link>
           </div>
         </div>
-        <LibraryIndexChart
-          categories={categories}
-          resources={resources}
-          indexLabel={settings?.libraryIndexLabel}
-          indexStatus={settings?.libraryIndexStatus}
-        />
+        <HeroProductShowcase resources={resources} categories={categories} />
       </div>
     </section>
   )
