@@ -1,4 +1,4 @@
-export type NewsletterSource = 'hero' | 'footer' | 'cta' | 'download-gate'
+export type NewsletterSource = 'hero' | 'footer' | 'cta' | 'download-gate' | 'origin-story'
 
 export type SubscribePayload = {
   email: string

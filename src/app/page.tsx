@@ -1,10 +1,8 @@
 import {SiteHeader} from '@/components/SiteHeader'
 import {BrandStrip} from '@/components/BrandStrip'
 import {Hero} from '@/components/Hero'
-import {ProductShowcaseSection} from '@/components/ProductShowcaseSection'
 import {OriginStory} from '@/components/OriginStory'
 import {CategorySection} from '@/components/CategorySection'
-import {CtaSection} from '@/components/CtaSection'
 import {SiteFooter} from '@/components/SiteFooter'
 import {
   getCategories,
@@ -27,7 +25,7 @@ export default async function HomePage() {
       <BrandStrip />
       <main className="flex-1">
         <Hero settings={settings} categories={categories} resources={resources} />
-        <ProductShowcaseSection resources={resources} />
+        <OriginStory settings={settings} />
         {categories.map((category) => (
           <CategorySection
             key={category._id}
@@ -36,8 +34,6 @@ export default async function HomePage() {
             consentText={settings?.newsletter?.consentText}
           />
         ))}
-        <OriginStory settings={settings} />
-        <CtaSection settings={settings} />
       </main>
       <SiteFooter settings={settings} />
     </>

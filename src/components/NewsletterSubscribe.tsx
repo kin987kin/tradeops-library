@@ -12,6 +12,10 @@ type NewsletterSubscribeProps = {
   source: NewsletterSource
   resourceSlug?: string
   compact?: boolean
+  variant?: 'default' | 'inline'
+  submitLabel?: string
+  successMessage?: string
+  implicitConsent?: boolean
   onSuccess?: () => void
   className?: string
 }
@@ -24,6 +28,10 @@ export function NewsletterSubscribe({
   source,
   resourceSlug,
   compact = false,
+  variant = 'default',
+  submitLabel = 'Subscribe',
+  successMessage,
+  implicitConsent = false,
   onSuccess,
   className = '',
 }: NewsletterSubscribeProps) {
@@ -32,16 +40,22 @@ export function NewsletterSubscribe({
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
+  const isInline = variant === 'inline'
+  const resolvedSuccessMessage =
+    successMessage ?? "You're subscribed. Check your inbox to confirm."
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setStatus('loading')
     setErrorMessage('')
 
+    const consentValue = implicitConsent ? true : consent
+
     try {
       const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({email, consent, source, resourceSlug}),
+        body: JSON.stringify({email, consent: consentValue, source, resourceSlug}),
       })
 
       const data = (await response.json()) as {error?: string}
@@ -63,9 +77,50 @@ export function NewsletterSubscribe({
   }
 
   if (status === 'success' && !onSuccess) {
+    if (isInline) {
+      return (
+        <p className={`text-lg leading-relaxed text-white/70 md:text-xl ${className}`}>
+          {resolvedSuccessMessage}
+        </p>
+      )
+    }
+
     return (
       <div className={`rounded-2xl border border-accent/30 bg-accent/5 p-6 ${className}`}>
-        <p className="text-sm text-accent">You&apos;re subscribed. Check your inbox to confirm.</p>
+        <p className="text-sm text-accent">{resolvedSuccessMessage}</p>
+      </div>
+    )
+  }
+
+  if (isInline) {
+    return (
+      <div className={className}>
+        <form
+          onSubmit={handleSubmit}
+          className="flex w-full flex-col gap-3 sm:flex-row sm:items-center"
+        >
+          <input
+            type="email"
+            name="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            required
+            autoComplete="email"
+            className="w-full flex-1 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30"
+          />
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="w-full shrink-0 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-black transition hover:bg-accent/90 disabled:opacity-60 sm:w-auto"
+          >
+            {status === 'loading' ? 'Sending…' : submitLabel}
+          </button>
+        </form>
+        <p className="mt-2 text-xs text-white/35">Unsubscribe anytime.</p>
+        {status === 'error' && errorMessage && (
+          <p className="mt-2 text-xs text-red-400">{errorMessage}</p>
+        )}
       </div>
     )
   }
@@ -103,20 +158,22 @@ export function NewsletterSubscribe({
               compact ? 'sm:shrink-0' : 'w-full sm:w-auto'
             }`}
           >
-            {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
+            {status === 'loading' ? 'Subscribing…' : submitLabel}
           </button>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-2">
-          <input
-            type="checkbox"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-            required
-            className="mt-0.5 accent-accent"
-          />
-          <span className="text-xs leading-relaxed text-white/40">{consentText}</span>
-        </label>
+        {!implicitConsent && (
+          <label className="flex cursor-pointer items-start gap-2">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              required
+              className="mt-0.5 accent-accent"
+            />
+            <span className="text-xs leading-relaxed text-white/40">{consentText}</span>
+          </label>
+        )}
 
         {status === 'error' && errorMessage && (
           <p className="text-xs text-red-400">{errorMessage}</p>

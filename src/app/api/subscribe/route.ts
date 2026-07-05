@@ -12,7 +12,7 @@ type SubscribeRequest = {
   resourceSlug?: string
 }
 
-const VALID_SOURCES: NewsletterSource[] = ['hero', 'footer', 'cta', 'download-gate']
+const VALID_SOURCES: NewsletterSource[] = ['hero', 'footer', 'cta', 'download-gate', 'origin-story']
 
 const BUTTONDOWN_API = 'https://api.buttondown.com/v1/subscribers'
 
