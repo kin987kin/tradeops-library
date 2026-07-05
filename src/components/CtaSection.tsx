@@ -9,8 +9,8 @@ type CtaSectionProps = {
 
 export function CtaSection({settings}: CtaSectionProps) {
   const cta = settings?.ctaSection ?? {
-    title: 'Get new bots, papers, and tools',
-    body: 'Subscribe for updates when we add new EAs, research, and utilities. No daily spam — just the library.',
+    title: 'Get notified when I ship something new',
+    body: 'Subscribe for updates when I add new EAs, research, and utilities. No daily spam — just the library.',
     primaryLabel: 'Browse library',
     primaryHref: '/',
     secondaryLabel: 'View downloads',

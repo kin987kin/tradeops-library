@@ -12,7 +12,7 @@ export const DEFAULT_CONSENT_TEXT =
 
 export const DEFAULT_NEWSLETTER = {
   title: 'Stay updated',
-  description: 'New EAs, research, and tools — when we add them.',
+  description: 'New EAs, research, and tools — when I add them.',
   promise: 'No daily spam. Unsubscribe anytime.',
   consentText: DEFAULT_CONSENT_TEXT,
   showInHero: true,

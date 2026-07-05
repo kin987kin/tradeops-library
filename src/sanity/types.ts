@@ -5,6 +5,18 @@ export type NavLink = {
   href: string
 }
 
+export type SocialLink = {
+  label: string
+  href: string
+}
+
+export type OriginStory = {
+  textEn?: string
+  textZh?: string
+  founderName?: string
+  image?: {asset: {_ref: string}}
+}
+
 export type SiteSettings = {
   siteTitle: string
   heroTitle: string
@@ -14,6 +26,7 @@ export type SiteSettings = {
   heroSecondaryCta?: {label: string; href: string}
   libraryIndexLabel: string
   libraryIndexStatus: string
+  originStory?: OriginStory
   ctaSection?: {
     title: string
     body: string
@@ -33,6 +46,9 @@ export type SiteSettings = {
   }
   defaultDownloadGate?: 'none' | 'email'
   footerText: string
+  footerContactLine?: string
+  instagramUrl?: string
+  socialLinks?: SocialLink[]
   disclaimerText?: string
   navLinks?: NavLink[]
 }
@@ -48,18 +64,23 @@ export type Category = {
   sortOrder?: number
 }
 
+export type ResourceCardVariant = 'default' | 'featured-product'
+
 export type Resource = {
   _id: string
   title: string
   slug: string
   resourceType: string
   shortDescription: string
+  whyIBuiltThis?: string
   image?: {asset: {_ref: string}}
   body?: PortableTextBlock[]
   downloadLabel?: string
   downloadGate?: 'none' | 'email'
   downloadFile?: {asset: {_ref: string; url?: string}}
   downloadUrl?: string
+  externalUrl?: string
+  cardVariant?: ResourceCardVariant
   featured?: boolean
   sortOrder?: number
   publishedAt?: string

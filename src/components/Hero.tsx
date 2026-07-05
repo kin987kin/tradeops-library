@@ -14,10 +14,11 @@ type HeroProps = {
 
 export function Hero({settings, categories, resources}: HeroProps) {
   const title =
-    settings?.heroTitle ?? 'Curated bots, research, and tools for serious traders'
+    settings?.heroTitle ??
+    'Free EAs and research, built and stress-tested on live accounts — documented as we go.'
   const subtitle =
     settings?.heroSubtitle ??
-    'Browse MT5 EAs, research papers, and practical utilities — curated downloads, no fluff.'
+    'No black boxes. Every tool here comes with the backtest, the bug fixes, and the reasoning behind it.'
   const primary = settings?.heroPrimaryCta ?? {label: 'Browse library', href: '/'}
   const secondary = settings?.heroSecondaryCta ?? {label: 'View papers', href: '/research'}
   const newsletter = settings?.newsletter ?? DEFAULT_NEWSLETTER
@@ -52,22 +53,11 @@ export function Hero({settings, categories, resources}: HeroProps) {
             {title}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/60">{subtitle}</p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              href={primary.href}
-              className="rounded-full bg-accent px-6 py-3 font-mono text-xs uppercase tracking-widest text-black transition hover:bg-accent/90"
-            >
-              {primary.label}
-            </Link>
-            <Link
-              href={secondary.href}
-              className="rounded-full border border-accent/40 px-6 py-3 font-mono text-xs uppercase tracking-widest text-accent transition hover:border-accent hover:bg-accent/10"
-            >
-              {secondary.label}
-            </Link>
-          </div>
           {showNewsletter && (
-            <div className="mt-10 max-w-md rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+            <div
+              id="newsletter"
+              className="mt-10 max-w-lg rounded-2xl border border-accent/40 bg-accent/10 p-6 shadow-[0_0_40px_rgba(34,211,238,0.12)]"
+            >
               <NewsletterSubscribe
                 title={newsletter.title}
                 description={newsletter.description}
@@ -77,6 +67,20 @@ export function Hero({settings, categories, resources}: HeroProps) {
               />
             </div>
           )}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href={primary.href}
+              className="rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-white/50 transition hover:border-white/30 hover:text-white/70"
+            >
+              {primary.label}
+            </Link>
+            <Link
+              href={secondary.href}
+              className="rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-white/50 transition hover:border-white/30 hover:text-white/70"
+            >
+              {secondary.label}
+            </Link>
+          </div>
         </div>
         <LibraryIndexChart
           categories={categories}

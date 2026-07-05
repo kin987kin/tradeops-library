@@ -30,6 +30,9 @@ export function ResourceCard({resource, consentText}: ResourceCardProps) {
         <p className="mt-2 flex-1 text-sm leading-relaxed text-white/50">
           {resource.shortDescription}
         </p>
+        {resource.whyIBuiltThis && (
+          <p className="mt-3 text-sm italic text-white/40">{resource.whyIBuiltThis}</p>
+        )}
       </Link>
       <div className="border-t border-white/10 p-4">
         <DownloadButton resource={resource} consentText={consentText} />

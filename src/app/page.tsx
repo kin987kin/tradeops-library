@@ -1,5 +1,6 @@
 import {SiteHeader} from '@/components/SiteHeader'
 import {Hero} from '@/components/Hero'
+import {OriginStory} from '@/components/OriginStory'
 import {CategorySection} from '@/components/CategorySection'
 import {CtaSection} from '@/components/CtaSection'
 import {SiteFooter} from '@/components/SiteFooter'
@@ -23,6 +24,7 @@ export default async function HomePage() {
       <SiteHeader settings={settings} />
       <main className="flex-1">
         <Hero settings={settings} categories={categories} resources={resources} />
+        <OriginStory settings={settings} />
         {categories.map((category) => (
           <CategorySection
             key={category._id}

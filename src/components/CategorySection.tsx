@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type {Category, Resource} from '@/sanity/types'
 import {urlFor} from '@/sanity/image'
+import {FeaturedProductCard} from './FeaturedProductCard'
 import {ResourceCard} from './ResourceCard'
 
 type CategorySectionProps = {
@@ -13,6 +14,9 @@ type CategorySectionProps = {
 export function CategorySection({category, resources, consentText}: CategorySectionProps) {
   const sectionTitle = category.sectionTitle ?? category.title
   const sectionDescription = category.sectionDescription ?? category.pageIntro
+
+  const featuredProducts = resources.filter((r) => r.cardVariant === 'featured-product')
+  const regularResources = resources.filter((r) => r.cardVariant !== 'featured-product')
 
   return (
     <section className="border-b border-white/10 px-6 py-16" id={category.slug}>
@@ -42,8 +46,15 @@ export function CategorySection({category, resources, consentText}: CategorySect
             </div>
           )}
         </div>
+        {featuredProducts.length > 0 && (
+          <div className="mb-6 space-y-6">
+            {featuredProducts.map((resource) => (
+              <FeaturedProductCard key={resource._id} resource={resource} />
+            ))}
+          </div>
+        )}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {resources.map((resource) => (
+          {regularResources.map((resource) => (
             <ResourceCard key={resource._id} resource={resource} consentText={consentText} />
           ))}
         </div>
