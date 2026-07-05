@@ -21,7 +21,7 @@ export function CtaSection({settings}: CtaSectionProps) {
   const showForm = cta.showNewsletterForm !== false
 
   return (
-    <section className="px-6 py-20">
+    <section id="newsletter" className="scroll-mt-24 px-6 py-20">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-10 md:p-16">
         <div
           className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-20 blur-3xl"

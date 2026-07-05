@@ -1,3 +1,4 @@
+import {resolveSiteSettings} from '@/lib/site-settings-defaults'
 import {client} from './client'
 import type {Category, Resource, ResourceWithNeighbors, SiteSettings} from './types'
 
@@ -22,7 +23,7 @@ const resourceFields = `
 `
 
 export async function getSiteSettings(): Promise<SiteSettings | null> {
-  return client.fetch(`*[_type == "siteSettings"][0]{
+  const raw = await client.fetch<SiteSettings | null>(`*[_type == "siteSettings"][0]{
     siteTitle,
     heroTitle,
     heroSubtitle,
@@ -47,6 +48,7 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
     disclaimerText,
     navLinks
   }`)
+  return resolveSiteSettings(raw)
 }
 
 export async function getCategories(): Promise<Category[]> {

@@ -2,9 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type {Category, Resource, SiteSettings} from '@/sanity/types'
 import {urlFor} from '@/sanity/image'
-import {DEFAULT_NEWSLETTER} from '@/lib/newsletter-shared'
 import {HeroProductShowcase} from './HeroProductShowcase'
-import {NewsletterSubscribe} from './NewsletterSubscribe'
 
 type HeroProps = {
   settings: SiteSettings | null
@@ -19,21 +17,24 @@ export function Hero({settings, categories, resources}: HeroProps) {
   const subtitle =
     settings?.heroSubtitle ??
     'No black boxes. Every tool here comes with the backtest, the bug fixes, and the reasoning behind it.'
-  const primary = settings?.heroPrimaryCta ?? {label: 'Browse library', href: '/'}
+  const primary = settings?.heroPrimaryCta ?? {label: 'Browse library', href: '/bots'}
   const secondary = settings?.heroSecondaryCta ?? {label: 'View papers', href: '/research'}
-  const newsletter = settings?.newsletter ?? DEFAULT_NEWSLETTER
-  const showNewsletter = newsletter.showInHero !== false
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 px-6 py-20 md:py-28">
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 opacity-30"
-        style={{
-          background: 'radial-gradient(ellipse at center, var(--accent-glow), transparent 70%)',
-        }}
-      />
+    <section className="relative overflow-hidden border-b border-white/10 px-6 py-16 md:py-24 lg:py-28">
+      <div className="pointer-events-none absolute inset-0">
+        <Image
+          src="/hero-glow.webp"
+          alt=""
+          fill
+          priority
+          className="object-cover object-center opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black" />
+      </div>
       {settings?.heroImage && (
-        <div className="pointer-events-none absolute inset-0 opacity-10">
+        <div className="pointer-events-none absolute inset-0 opacity-15">
           <Image
             src={urlFor(settings.heroImage).width(1600).height(900).url()}
             alt=""
@@ -41,50 +42,35 @@ export function Hero({settings, categories, resources}: HeroProps) {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-black/90 to-black" />
         </div>
       )}
-      <div className="relative mx-auto max-w-6xl">
-        <div className="mx-auto max-w-4xl text-center">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="text-center lg:text-left">
           <p className="mb-4 text-sm text-white/50">
             Bots · research papers · utilities
           </p>
           <h1 className="text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
             {title}
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/60 md:text-xl">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/60 md:text-xl lg:mx-0">
             {subtitle}
           </p>
-          {showNewsletter && (
-            <div
-              id="newsletter"
-              className="mx-auto mt-10 max-w-lg rounded-2xl border border-white/15 bg-white/[0.03] p-6 text-left"
-            >
-              <NewsletterSubscribe
-                title={newsletter.title}
-                description={newsletter.description}
-                promise={newsletter.promise}
-                consentText={newsletter.consentText}
-                source="hero"
-              />
-            </div>
-          )}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <Link
               href={primary.href}
-              className="rounded-full border border-white/30 px-5 py-2.5 text-sm text-white transition hover:border-white/50"
+              className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-black transition hover:bg-accent/90"
             >
               {primary.label}
             </Link>
             <Link
               href={secondary.href}
-              className="rounded-full border border-white/30 px-5 py-2.5 text-sm text-white transition hover:border-white/50"
+              className="rounded-full border border-white/30 px-6 py-3 text-sm text-white transition hover:border-white/50"
             >
               {secondary.label}
             </Link>
           </div>
         </div>
-        <div className="mt-16 flex justify-center md:mt-20">
+        <div className="flex justify-center lg:justify-end">
           <HeroProductShowcase resources={resources} categories={categories} />
         </div>
       </div>

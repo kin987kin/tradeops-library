@@ -41,7 +41,7 @@ export function OriginStory({settings}: OriginStoryProps) {
   const {headline, body} = splitOriginStory(textEn)
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 px-6 py-24 md:py-32">
+    <section className="relative overflow-hidden border-b border-white/10 px-6 py-20 md:py-24">
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-20"
         style={{
