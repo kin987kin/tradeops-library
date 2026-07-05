@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type {NavLink, SiteSettings} from '@/sanity/types'
 
+const PROP_FIRM_RADAR_IG = 'https://www.instagram.com/propfirmradar.ai'
+
 const defaultNav: NavLink[] = [
   {label: 'Bots', href: '/bots'},
   {label: 'Research', href: '/research'},
@@ -15,6 +17,7 @@ type SiteHeaderProps = {
 export function SiteHeader({settings}: SiteHeaderProps) {
   const navLinks = settings?.navLinks?.length ? settings.navLinks : defaultNav
   const siteTitle = settings?.siteTitle ?? 'TradeOps Library'
+  const instagramUrl = settings?.instagramUrl ?? PROP_FIRM_RADAR_IG
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0a0a]/90 backdrop-blur-md">
@@ -35,6 +38,14 @@ export function SiteHeader({settings}: SiteHeaderProps) {
               {link.label}
             </Link>
           ))}
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-xs uppercase tracking-widest text-white/60 transition hover:text-accent"
+          >
+            Contact
+          </a>
           <Link
             href="/"
             className="rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-accent transition hover:bg-accent/20"
