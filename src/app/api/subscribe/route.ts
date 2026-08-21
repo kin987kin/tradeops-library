@@ -117,20 +117,17 @@ export async function POST(request: Request) {
     )
   }
 
-  const tags = [`source:${source}`]
-  if (resourceSlug) {
-    tags.push(`download:${resourceSlug}`)
-  }
-
   const response = await fetch(BUTTONDOWN_API, {
     method: 'POST',
     headers: {
       Authorization: `Token ${apiKey}`,
       'Content-Type': 'application/json',
+      // Upsert if this address already exists (Buttondown returns 400, not 409).
+      'X-Buttondown-Collision-Behavior': 'add',
     },
     body: JSON.stringify({
       email_address: email,
-      tags,
+      // Tags require a paid Buttondown plan. Source lives in metadata on the free plan.
       metadata: {
         source,
         resourceSlug: resourceSlug ?? null,
@@ -143,13 +140,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ok: true})
   }
 
-  const responseBody = (await response.json().catch(() => null)) as {detail?: string} | null
+  const responseBody = (await response.json().catch(() => null)) as {
+    detail?: string
+    code?: string
+  } | null
   const detail = responseBody?.detail ?? ''
+  const code = responseBody?.code ?? ''
+  const alreadyExists =
+    response.status === 409 ||
+    code === 'email_already_exists' ||
+    /already|exists|collision/i.test(detail)
 
-  if (response.status === 409 || detail.toLowerCase().includes('already')) {
+  if (alreadyExists) {
     return NextResponse.json({ok: true})
   }
 
-  console.error('[newsletter] Buttondown error:', response.status, detail)
+  console.error('[newsletter] Buttondown error:', response.status, code, detail)
   return NextResponse.json({error: 'Could not subscribe right now. Please try again.'}, {status: 400})
 }
