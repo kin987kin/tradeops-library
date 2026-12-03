@@ -1,9 +1,8 @@
 import Image from 'next/image'
+import {INSTAGRAM_HANDLE, INSTAGRAM_URL} from '@/lib/brand'
 import type {SiteSettings} from '@/sanity/types'
 import {urlFor} from '@/sanity/image'
 import {NewsletterSubscribe} from './NewsletterSubscribe'
-
-const TRADEOPS_LIBRARY_IG = 'https://www.instagram.com/tradeops_library'
 
 const HEADLINE =
   'I wished someone would just teach, for free, without an upsell at the end.'
@@ -70,12 +69,12 @@ export function OriginStory({settings}: OriginStoryProps) {
           <p className="text-sm text-white/40">
             Or DM me on Instagram if you want to talk →{' '}
             <a
-              href={TRADEOPS_LIBRARY_IG}
+              href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/50 transition hover:text-white/70"
             >
-              @tradeops_library
+              @{INSTAGRAM_HANDLE}
             </a>
           </p>
         </div>

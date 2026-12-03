@@ -1,7 +1,6 @@
 import Link from 'next/link'
+import {INSTAGRAM_URL, SITE_NAME} from '@/lib/brand'
 import type {NavLink, SiteSettings} from '@/sanity/types'
-
-const PROP_FIRM_RADAR_IG = 'https://www.instagram.com/propfirmradar.ai'
 
 const defaultNav: NavLink[] = [
   {label: 'Bots', href: '/bots'},
@@ -16,8 +15,8 @@ type SiteHeaderProps = {
 
 export function SiteHeader({settings}: SiteHeaderProps) {
   const navLinks = settings?.navLinks?.length ? settings.navLinks : defaultNav
-  const siteTitle = settings?.siteTitle ?? 'TradeOps Library'
-  const instagramUrl = settings?.instagramUrl ?? PROP_FIRM_RADAR_IG
+  const siteTitle = settings?.siteTitle ?? SITE_NAME
+  const instagramUrl = settings?.instagramUrl ?? INSTAGRAM_URL
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-md">

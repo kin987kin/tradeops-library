@@ -1,4 +1,5 @@
 import type {SiteSettings} from '@/sanity/types'
+import {INSTAGRAM_URL, SITE_NAME} from '@/lib/brand'
 import {DEFAULT_CONSENT_TEXT} from '@/lib/newsletter-shared'
 
 export const SCAFFOLD_PATTERNS: RegExp[] = [
@@ -9,10 +10,11 @@ export const SCAFFOLD_PATTERNS: RegExp[] = [
   /add downloads/i,
   /curated library of trading bots/i,
   /until your real files are connected/i,
+  /tradeops/i,
 ]
 
 export const PRODUCTION_SITE_SETTINGS: Partial<SiteSettings> = {
-  siteTitle: 'TradeOps Library',
+  siteTitle: SITE_NAME,
   heroTitle:
     'Free EAs and research, built and stress-tested on live accounts — documented as we go.',
   heroSubtitle:
@@ -46,9 +48,10 @@ Now that I know how to build these things myself, this is me doing that.`,
     showInHero: false,
     showInFooter: true,
   },
-  footerText: '© 2026 TradeOps Library',
+  footerText: `© 2026 ${SITE_NAME}`,
   footerContactLine: 'Questions or suggestions? DM me on Instagram — I reply myself.',
-  instagramUrl: 'https://www.instagram.com/propfirmradar.ai',
+  instagramUrl: INSTAGRAM_URL,
+  socialLinks: [{label: `Instagram — ${SITE_NAME}`, href: INSTAGRAM_URL}],
 }
 
 function isScaffoldText(value: string | undefined | null): boolean {
@@ -134,6 +137,30 @@ export function resolveSiteSettings(raw: SiteSettings | null): SiteSettings | nu
     footerText: pickString(raw.footerText, defaults.footerText!),
     footerContactLine:
       raw.footerContactLine || defaults.footerContactLine,
-    instagramUrl: raw.instagramUrl || defaults.instagramUrl,
+    instagramUrl: pickInstagramUrl(raw.instagramUrl, defaults.instagramUrl!),
+    socialLinks: pickSocialLinks(raw.socialLinks, defaults.socialLinks!),
   }
+}
+
+function isLegacyInstagram(href: string | undefined | null): boolean {
+  if (!href?.trim() || href === '#') return true
+  return /propfirmradar|tradeops_library/i.test(href)
+}
+
+function pickInstagramUrl(cmsValue: string | undefined, defaultValue: string): string {
+  if (isLegacyInstagram(cmsValue)) return defaultValue
+  return cmsValue!.trim()
+}
+
+function pickSocialLinks(
+  cms: SiteSettings['socialLinks'],
+  defaults: NonNullable<SiteSettings['socialLinks']>,
+): NonNullable<SiteSettings['socialLinks']> {
+  if (!cms?.length) return defaults
+  const looksLegacy = cms.some(
+    (link) =>
+      /tradeops|propfirmradar/i.test(`${link.label} ${link.href}`) ||
+      isLegacyInstagram(link.href),
+  )
+  return looksLegacy ? defaults : cms
 }

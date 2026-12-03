@@ -1,3 +1,5 @@
+import {SITE_NAME} from '@/lib/brand'
+
 export type NewsletterSource = 'hero' | 'footer' | 'cta' | 'download-gate' | 'origin-story'
 
 export type SubscribePayload = {
@@ -8,7 +10,7 @@ export type SubscribePayload = {
 }
 
 export const DEFAULT_CONSENT_TEXT =
-  'I agree to receive emails about new trading resources and updates from TradeOps Library. I can unsubscribe at any time.'
+  `I agree to receive emails about new trading resources and updates from ${SITE_NAME}. I can unsubscribe at any time.`
 
 export const DEFAULT_NEWSLETTER = {
   title: 'Stay updated',
@@ -20,7 +22,7 @@ export const DEFAULT_NEWSLETTER = {
 }
 
 export function downloadUnlockKey(slug: string) {
-  return `tradeops_download_${slug}`
+  return `mypropfirmnote_download_${slug}`
 }
 
 export function isDownloadUnlocked(slug: string) {

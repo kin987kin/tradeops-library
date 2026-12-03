@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MyPropFirmNote
 
-## Getting Started
+Public Next.js site for curated MT5 bots, research, and utilities — branded to match [@mypropfirmnote](https://www.instagram.com/mypropfirmnote/). Content is edited in **Sanity Studio** and rendered here.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Website/
+├── tradeops-library/   # this repo — Next.js website
+└── trade-library/      # Sanity Studio (sibling folder, not in this git repo)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| App | URL (local) | Purpose |
+|-----|-------------|---------|
+| Website | http://localhost:3000 | Public library site |
+| Studio | http://127.0.0.1:3333 | Edit content, images, downloads |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Website (this folder)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000.
 
-To learn more about Next.js, take a look at the following resources:
+Sanity connection is in `.env.local`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_SANITY_PROJECT_ID=mi2z88oe
+NEXT_PUBLIC_SANITY_DATASET=tradelibrary
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Optional: set `BUTTONDOWN_API_KEY` in `.env.local` for newsletter signup.
 
-## Deploy on Vercel
+## Sanity Studio (sibling folder)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cd ../trade-library
+npm install
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open http://127.0.0.1:3333.
+
+## Routes
+
+| Route | Description |
+|-------|-------------|
+| `/` | Homepage with hero, library index, category sections |
+| `/bots`, `/research`, `/utilities` | Category listing pages |
+| `/downloads` | All resources with downloads |
+| `/resource-library/[slug]` | Resource detail page |
+
+## Sanity project
+
+- **Project ID:** `mi2z88oe`
+- **Dataset:** `tradelibrary`
+- **GitHub:** https://github.com/kin987kin/tradeops-library

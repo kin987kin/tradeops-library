@@ -1,13 +1,11 @@
+import {INSTAGRAM_URL, SITE_NAME} from '@/lib/brand'
 import {DisclaimerBanner} from './DisclaimerBanner'
 import {NewsletterSubscribe} from './NewsletterSubscribe'
 import type {SiteSettings} from '@/sanity/types'
 import {DEFAULT_NEWSLETTER} from '@/lib/newsletter-shared'
 
-const PROP_FIRM_RADAR_IG = 'https://www.instagram.com/propfirmradar.ai'
-
 const DEFAULT_SOCIAL_LINKS = [
-  {label: 'Instagram — TradeOps Library', href: '#'}, // TODO: swap when TradeOps Library IG is ready
-  {label: 'Instagram — PropFirmRadar.ai', href: PROP_FIRM_RADAR_IG},
+  {label: `Instagram — ${SITE_NAME}`, href: INSTAGRAM_URL},
 ]
 
 type SiteFooterProps = {
@@ -15,7 +13,7 @@ type SiteFooterProps = {
 }
 
 export function SiteFooter({settings}: SiteFooterProps) {
-  const footerText = settings?.footerText ?? '© 2026 TradeOps Library'
+  const footerText = settings?.footerText ?? `© 2026 ${SITE_NAME}`
   const socialLinks =
     settings?.socialLinks?.length ? settings.socialLinks : DEFAULT_SOCIAL_LINKS
   const disclaimer = settings?.disclaimerText
