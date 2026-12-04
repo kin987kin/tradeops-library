@@ -1,5 +1,5 @@
 import type {SiteSettings} from '@/sanity/types'
-import {INSTAGRAM_URL, SITE_NAME} from '@/lib/brand'
+import {INSTAGRAM_URL, OWNED_SENTENCE, SITE_NAME} from '@/lib/brand'
 import {DEFAULT_CONSENT_TEXT} from '@/lib/newsletter-shared'
 
 export const SCAFFOLD_PATTERNS: RegExp[] = [
@@ -11,14 +11,16 @@ export const SCAFFOLD_PATTERNS: RegExp[] = [
   /curated library of trading bots/i,
   /until your real files are connected/i,
   /tradeops/i,
+  /stress-tested on live accounts/i,
+  /the reasoning behind it/i,
 ]
 
 export const PRODUCTION_SITE_SETTINGS: Partial<SiteSettings> = {
   siteTitle: SITE_NAME,
   heroTitle:
-    'Free EAs and research, built and stress-tested on live accounts — documented as we go.',
+    'Free EAs and research, documented as I go.',
   heroSubtitle:
-    'No black boxes. Every tool here comes with the backtest, the bug fixes, and the reasoning behind it.',
+    `${OWNED_SENTENCE} Every tool here comes with the backtest, the bug fixes, and the reasoning.`,
   heroPrimaryCta: {label: 'Browse library', href: '/bots'},
   heroSecondaryCta: {label: 'View papers', href: '/research'},
   libraryIndexLabel: 'LIBRARY INDEX',

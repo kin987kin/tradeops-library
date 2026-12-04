@@ -2,6 +2,8 @@
 
 Public Next.js site for curated MT5 bots, research, and utilities — branded to match [@mypropfirmnote](https://www.instagram.com/mypropfirmnote/). Content is edited in **Sanity Studio** and rendered here.
 
+**Live:** https://mypropfirmnote.vercel.app
+
 ```
 Website/
 ├── tradeops-library/   # this repo — Next.js website

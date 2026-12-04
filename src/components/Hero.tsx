@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type {Category, Resource, SiteSettings} from '@/sanity/types'
 import {urlFor} from '@/sanity/image'
+import {OWNED_SENTENCE} from '@/lib/brand'
 import {HeroProductShowcase} from './HeroProductShowcase'
 
 type HeroProps = {
@@ -12,11 +13,10 @@ type HeroProps = {
 
 export function Hero({settings, categories, resources}: HeroProps) {
   const title =
-    settings?.heroTitle ??
-    'Free EAs and research, built and stress-tested on live accounts — documented as we go.'
+    settings?.heroTitle ?? 'Free EAs and research, documented as I go.'
   const subtitle =
     settings?.heroSubtitle ??
-    'No black boxes. Every tool here comes with the backtest, the bug fixes, and the reasoning behind it.'
+    `${OWNED_SENTENCE} Every tool here comes with the backtest, the bug fixes, and the reasoning.`
   const primary = settings?.heroPrimaryCta ?? {label: 'Browse library', href: '/bots'}
   const secondary = settings?.heroSecondaryCta ?? {label: 'View papers', href: '/research'}
 
@@ -46,9 +46,7 @@ export function Hero({settings, categories, resources}: HeroProps) {
       )}
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="text-center lg:text-left">
-          <p className="mb-4 text-sm text-white/50">
-            Bots · research papers · utilities
-          </p>
+          <p className="mb-4 text-sm text-white/50">{OWNED_SENTENCE}</p>
           <h1 className="text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
             {title}
           </h1>

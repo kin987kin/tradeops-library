@@ -1,6 +1,6 @@
 import type {Metadata} from 'next'
 import {Geist, Geist_Mono} from 'next/font/google'
-import {SITE_NAME} from '@/lib/brand'
+import {OWNED_SENTENCE, SITE_NAME} from '@/lib/brand'
 import './globals.css'
 
 const geistSans = Geist({
@@ -18,8 +18,7 @@ export const metadata: Metadata = {
     default: SITE_NAME,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    'Curated MT5 bots, research, and utilities for serious traders.',
+  description: OWNED_SENTENCE
 }
 
 export default function RootLayout({
